@@ -21,3 +21,5 @@ start-test.txt
 .DS_Store
 Thumbs.db
 *.tsbuildinfo
+
+.vercel
