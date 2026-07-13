@@ -1,0 +1,4 @@
+"use client";
+import Link from "next/link";import {usePathname} from "next/navigation";import {BookOpen,BriefcaseBusiness,House,Kanban,UserRound} from "lucide-react";
+const nav=[["/","首页",House],["/jobs","岗位库",BriefcaseBusiness],["/pipeline","投递看板",Kanban],["/practice","备考中心",BookOpen],["/profile","我的",UserRound]] as const;
+export function SiteShell({children}:{children:React.ReactNode}){const path=usePathname();return <><header className="top"><Link className="brand" href="/"><span>油</span><b>油途校招</b></Link><nav>{nav.map(([href,label])=><Link key={href} className={path===href?"active":""} href={href}>{label}</Link>)}</nav><Link className="small-btn" href="/profile">我的计划</Link></header><main>{children}</main><footer><b>油途校招</b><p>三桶油校园招聘信息与备考服务 · 所有岗位均为演示数据，请以企业官方公告为准。</p></footer><nav className="mobile-nav">{nav.map(([href,label,Icon])=><Link key={href} className={path===href?"active":""} href={href}><Icon size={19}/><small>{label}</small></Link>)}</nav></>}
